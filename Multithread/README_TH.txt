@@ -1,15 +1,9 @@
-- เวอร์ชันที่ปรับ Traditional I/O ให้เห็นขั้นตอนตามสไลด์ชัดขึ้น:
   RandomAccessFile.seek(offset) -> read(byte[]) -> OutputStream.write(byte[])
   ฝั่ง client: InputStream.read(byte[]) -> RandomAccessFile.seek(offset) -> write(byte[])
-- ใช้บัฟเฟอร์ 8 KiB เพื่อให้เห็นรูปแบบ read/write แบบดั้งเดิมอย่างตรงไปตรงมา
+- ใช้บัฟเฟอร์ 8 KiB เพื่อให้เห็นรูปแบบ read/write แบบดั้งเดิม
 - NIO mode ยังคงใช้ FileChannel.transferTo() ที่ server และ FileChannel positional write ที่ client
 
-ข้อสำคัญ
-- เป็นการเขียนใหม่ให้สอดคล้องกับแนวคิด/API ในสไลด์ ไม่ใช่โค้ดต้นฉบับของอาจารย์แบบทุกบรรทัด
-  เพราะยังไม่มีการแนบไฟล์ source code ที่อาจารย์เขียนจริงมาให้
-- ทั้งสองเวอร์ชันยังใช้โครงสร้างและโปรโตคอลที่จำเป็นต่อโจทย์ เพื่อให้ทดสอบการดาวน์โหลดแบบหลาย worker ได้
-
-วิธี Compile (ทำแยกในแต่ละโฟลเดอร์)
+วิธี Compile
   javac FileServer.java FileClient.java
 
 เตรียมโฟลเดอร์ไฟล์บน Server เช่น server_files/sample.bin
@@ -39,8 +33,5 @@ NIO 10 workers:
 
 เปรียบเทียบ hash กับไฟล์ต้นฉบับบนเครื่อง server:
   sha256sum server_files/sample.bin downloads/traditional-10.bin
-หรือบน Windows PowerShell:
-  Get-FileHash server_files/sample.bin -Algorithm SHA256
-  Get-FileHash downloads/traditional-10.bin -Algorithm SHA256
 
 หมายเหตุ: Client แสดง SHA-256 ของไฟล์ที่ดาวน์โหลด แต่ต้องนำไปเทียบกับ hash ต้นฉบับเอง
