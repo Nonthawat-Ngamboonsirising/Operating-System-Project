@@ -1,11 +1,11 @@
-import java.io.*; // นำเข้าแพ็กเกจสำหรับจัดการ Input/Output ปกติ (InputStream, OutputStream, File ฯลฯ)
-import java.net.*; // นำเข้าแพ็กเกจสำหรับระบบเครือข่าย (Socket, InetSocketAddress)
-import java.nio.channels.*; // นำเข้าแพ็กเกจ NIO Channel สำหรับโอนถ่ายข้อมูลประสิทธิภาพสูง (FileChannel, SocketChannel)
-import java.nio.charset.StandardCharsets; // นำเข้าคลาสกำหนดรหัสอักขระมาตรฐาน เช่น UTF-8
-import java.nio.file.*; // นำเข้าแพ็กเกจจัดการระบบไฟล์ยุคใหม่ (Path, Files, StandardOpenOption)
-import java.security.MessageDigest; // นำเข้าคลาสคำนวณ Hash (SHA-256) สำหรับตรวจเช็กความถูกต้องไฟล์
-import java.util.*; // นำเข้าคลาสคอลเลกชันพื้นฐาน (List, ArrayList, HexFormat ฯลฯ)
-import java.util.concurrent.*; // นำเข้าคลาสสำหรับการทำงานแบบขนาน Multi-threading (ExecutorService, Future)
+import java.io.*; 
+import java.net.*;
+import java.nio.channels.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.concurrent.*;
 
 /**
  * Multi-threaded File Download Client
